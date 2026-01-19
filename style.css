@@ -1,0 +1,382 @@
+/* Variáveis de Cores e Estilos baseados no projeto Fluxo */
+:root {
+    --bg: #0d1117;
+    --card: #161b22; /* Cartão Escuro */
+    --muted: #8b949e; /* Texto Muted */
+    --accent: #0ea5a4;
+    --primary: #1e3a8a;
+    --danger: #ef4444;
+    --success: #10b981;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.06);
+    --white: #e6eef8;
+    --shadow-sm: 0 6px 18px rgba(2, 6, 23, 0.6);
+    --shadow-md: 0 8px 30px rgba(2, 6, 23, 0.45);
+    --shadow-lg: 0 10px 30px rgba(2, 6, 23, 0.7);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 12px;
+}
+
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--white);
+    line-height: 1.6;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 40px 20px;
+    background: var(--card);
+    color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+/* Upload Section */
+.upload-section {
+    background: var(--card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.upload-box h2 {
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.file-input-wrapper {
+    margin-bottom: 25px;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+}
+
+.file-label:hover {
+    border-color: var(--accent);
+    background-color: rgba(14, 165, 164, 0.05);
+    color: var(--white);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    filter: grayscale(1) brightness(1.5);
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-size: 0.9rem;
+    margin: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-family: inherit;
+}
+
+.btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.8);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #1e40af);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--success), #059669);
+}
+
+.btn-danger {
+    background: #7f1d1d;
+    border: 1px solid #991b1b;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+/* Loading */
+#loadingIndicator {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+.loading-hidden {
+    display: none;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border);
+    border-left-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Results Section */
+.hidden {
+    display: none;
+}
+
+.report-content {
+    background: var(--card);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+
+.report-header {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.report-header h1 {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.report-date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.report-section {
+    margin-bottom: 40px;
+}
+
+.report-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.report-section h2::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* Tables */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    color: var(--white);
+}
+
+.report-table th {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.report-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.report-table tr:last-child td {
+    border-bottom: none;
+}
+
+.report-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.totals-row {
+    background-color: rgba(14, 165, 164, 0.05);
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.totals-row td {
+    border-top: 1px solid var(--border);
+}
+
+/* Summary Grid */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.summary-item {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.summary-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-5px);
+}
+
+.summary-item label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.status-quitado { background-color: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+.status-ativo { background-color: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+.status-amarelado { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+.status-cobrar { background-color: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+.status-não-emprestar { background-color: #1e293b; color: #ffffff; border: 1px solid var(--border); }
+.status-cliente-em-acordo { background-color: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.2); }
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* Print Styles */
+@media print {
+    body { padding: 0; background: white; color: black; }
+    .upload-section, .footer, .btn { display: none; }
+    .container { max-width: 100%; }
+    .report-content { box-shadow: none; padding: 0; border: none; background: white; }
+    .report-header h1, .report-section h2, .totals-row { color: black; }
+    .report-table th { background: #eee; color: black; }
+    .summary-item { border: 1px solid #ccc; }
+    .summary-value { color: black; }
+}

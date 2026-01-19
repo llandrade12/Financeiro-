@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Empréstimos</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1> Gestão </h1>
+                <p>Análise Financeira </p>
+            </div>
+        </header>
+
+        <section class="upload-section">
+            <div class="upload-box">
+                <h2>Carregar Planilha Excel</h2>
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".xlsx, .xls" class="file-input">
+                    <label for="fileInput" class="file-label">
+                        <span class="upload-icon">📎</span>
+                        <span>Clique ou arraste um arquivo Excel aqui</span>
+                    </label>
+                </div>
+                <button id="processBtn" class="btn btn-primary" disabled>Processar Dados</button>
+                <button id="exportPdfBtn" class="btn btn-secondary" disabled>📥 Exportar PDF</button>
+                <button id="clearBtn" class="btn btn-danger">Limpar Dados</button>
+            </div>
+        </section>
+
+        <div id="loadingIndicator" class="loading-hidden">
+            <div class="spinner"></div>
+            <p>Processando dados...</p>
+        </div>
+
+        <section id="resultsSection" class="results-section hidden">
+            <div id="reportContent" class="report-content">
+                <div class="report-header">
+                    <h1>RELATÓRIO FINANCEIRO MENSAL</h1>
+                    <p class="report-date" id="reportDate"></p>
+                </div>
+
+                <div class="report-section">
+                    <h2>ANÁLISE FINANCEIRA POR PERÍODO</h2>
+                    <div class="table-wrapper">
+                        <table id="financialTable" class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>PERÍODO</th>
+                                    <th>EMPRESTADO (até dia 12)</th>
+                                    <th>PREVISTO (até dia 12)</th>
+                                    <th>PAGO (até dia 12)</th>
+                                    <th>TOTAL EMPRESTADO</th>
+                                    <th>TOTAL PREVISTO</th>
+                                    <th>VALOR PAGO (TOTAL)</th>
+                                    <th>LUCRO/EXCEDENTE</th>
+                                    <th>SALDO EM ABERTO</th>
+                                    <th>SALDO PENDENTE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                            </tbody>
+                            <tfoot>
+                                <tr class="totals-row">
+                                    <td><strong>TOTAIS</strong></td>
+                                    <td id="totalEmpAte12"><strong>R$ 0,00</strong></td>
+                                    <td id="totalPrevAte12"><strong>R$ 0,00</strong></td>
+                                    <td id="totalPagAte12"><strong>R$ 0,00</strong></td>
+                                    <td id="totalEmprestado"><strong>R$ 0,00</strong></td>
+                                    <td id="totalPrevisto"><strong>R$ 0,00</strong></td>
+                                    <td id="totalPago"><strong>R$ 0,00</strong></td>
+                                    <td id="totalLucro"><strong>R$ 0,00</strong></td>
+                                    <td id="totalSaldoAberto"><strong>R$ 0,00</strong></td>
+                                    <td id="totalSaldoPendente"><strong>R$ 0,00</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>RESUMO GERAL</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <label>Total Emprestado</label>
+                            <p class="summary-value" id="summaryEmprestado">R$ 0,00</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Total Pago</label>
+                            <p class="summary-value" id="summaryPago">R$ 0,00</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Saldo em Aberto</label>
+                            <p class="summary-value" id="summarySaldoAberto">R$ 0,00</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Lucro/Excedente</label>
+                            <p class="summary-value" id="summaryLucro">R$ 0,00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>CLIENTES QUE PEGARAM ATÉ O DIA 12</h2>
+                    <div class="table-wrapper">
+                        <table id="clientsUntil12Table" class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>PERÍODO</th>
+                                    <th>CLIENTE</th>
+                                    <th id="sortDateCol" style="cursor: pointer; user-select: none;">
+                                        DATA INICIAL <span id="sortIcon">↕️</span>
+                                    </th>
+                                    <th>VALOR EMPRESTADO</th>
+                                    <th>TOTAL À PAGAR</th>
+                                    <th>VALOR PAGO</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsUntil12TableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>ANÁLISE DE STATUS POR PERÍODO</h2>
+                    <div class="table-wrapper">
+                        <table id="statusTable" class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>PERÍODO</th>
+                                    <th>STATUS</th>
+                                    <th>QUANTIDADE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="statusTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
